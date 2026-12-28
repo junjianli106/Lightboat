@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轻舟 · Lightboat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-6v6h6M4 13a8 8 0 0 0 14 5l3-3m0 6v-6h-6"/></symbol>
+ <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+ <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v9M6 5.8a9 9 0 1 0 12 0"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.7 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.7l-5.88 3.1 1.12-6.54-4.76-4.64 6.58-.96Z"/></symbol>
+ <symbol id="i-ping" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+ <symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 6h10M3 11h7m-7 5h5m10-11v14m-4-4 4 4 4-4"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m13 5-7 7 7 7M6 12h15"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+ <symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><path d="m12 2 8 3v7q0 6-8 10-8-4-8-10V5zM8 12l3 3 5-6"/></symbol>
+</svg>
+<main id="home">
+ <header>
+  <img src="icons/boat48.png" alt="" width="29" height="29">
+  <strong>轻舟</strong><span class="brand">Lightboat</span>
+  <span class="space"></span>
+  <button class="iconbtn" id="refresh" title="重新读取 Clash Verge 当前配置" aria-label="刷新节点"><svg><use href="#i-sync"/></svg></button>
+  <button class="iconbtn" id="edit" title="分流与设置" aria-label="分流与设置"><svg><use href="#i-tune"/></svg></button>
+ </header>
+ <section id="hero">
+  <svg id="land" viewBox="0 0 380 110" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="254" cy="46" r="28" fill="#e1ffe3" opacity=".1"/>
+    <path d="M106 98 201 52l15 7 47-26 19 14 24-10 29 5 45-30v100H106Z" fill="#a6e1c5" opacity=".17"/>
+    <path d="m138 107 72-42 29 7 38-17 33 5 27-12 43-7v69Z" fill="#7bd3b1" opacity=".19"/>
+    <path d="M80 110q30-13 64-12c48 2 84-24 118-24 43 0 70-17 118-13v49Z" fill="#92dcbf" opacity=".17"/>
+    <g stroke="#e1f9d9" stroke-width=".9" opacity=".33" fill="none">
+      <path d="M165 111q55-26 103-24t112-15M210 111q35-12 66-13t104-13M258 112q65-4 122-16"/>
+      <path d="M208 34q5 0 8 4 2-4 8-4m-1-11q4 0 6 3 2-3 5-3"/>
+    </g>
+  </svg>
+  <div class="info">
+   <div class="status"><i></i><span id="state">正在读取本地配置</span></div>
+   <h1 id="headline">跟随系统</h1>
+   <div id="sub">仅控制 Chrome</div>
+  </div>
+  <button id="power" aria-label="连接" title="连接" disabled><svg><use href="#i-power"/></svg></button>
+ </section>
+ <div id="modes" role="group" aria-label="连接模式">
+  <button data-mode="global" title="Chrome 网页经所选节点访问，局域网除外">全局代理</button>
+  <button data-mode="rules" title="按照域名或 IP 选择线路">规则分流</button>
+  <button data-mode="direct" title="让 Chrome 跳过系统代理，点电源可恢复">直连</button>
+ </div>
+ <button id="academicSummary" hidden><span>学术首选</span><b></b><small></small></button>
+ <div class="tools">
+  <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="q" aria-label="搜索节点" placeholder="搜索节点或协议" autocomplete="off" spellcheck="false"></label>
+  <button id="favorites" title="只看收藏" class="box" aria-pressed="false" aria-label="只看收藏"><svg><use href="#i-star"/></svg></button>
+  <button id="speed" class="box" title="测试真实下载速度，不改变当前连接">测网速</button>
+  <button id="measure" class="box" title="通过列表中的节点访问 Google 测试地址"><svg><use href="#i-ping"/></svg><span>测延迟</span></button>
+ </div>
+ <div class="listhead"><span id="count">节点</span><span class="space"></span>
+  <button id="best" hidden>连接最快</button><button id="sort" aria-pressed="false"><svg><use href="#i-sort"/></svg><span>默认排序</span></button>
+ </div>
+ <section id="list" aria-label="可选节点"></section>
+ <footer><svg><use href="#i-lock"/></svg><span>节点来自本机 Clash Verge</span><span class="space"></span><button id="route">分流设置 ›</button></footer>
+</main>
+
+<main id="settings" hidden>
+ <header>
+  <button id="back" class="iconbtn" aria-label="返回"><svg><use href="#i-arrow"/></svg></button>
+  <strong>分流与设置</strong><span class="space"></span><button class="save" id="save">保存</button>
+ </header>
+ <section id="form">
+  <section class="academicBox">
+   <label class="settingrow"><b>学术网站单独选节点</b><input type="checkbox" id="academic" role="switch" aria-controls="academicOptions"></label>
+   <p id="academicHint">在「规则分流」中为 Google 学术等网站指定常用节点。</p>
+   <div id="academicOptions" hidden>
+    <p>请选择已经正常检索过的节点。切换日常节点时，这些网站仍使用自己的线路。</p>
+    <div class="settingrow"><label for="primary">首选节点</label><button id="copyCurrent">用当前节点</button></div>
+    <select id="primary"></select>
+    <label for="backup">备用节点</label>
+    <select id="backup"></select>
+    <label for="academicHosts">网站域名 <small>精确匹配，每行一个</small></label>
+    <textarea id="academicHosts" rows="2" spellcheck="false"></textarea>
+    <p id="academicNote">选填备用节点。仅在连接检测失败时切换，不检测搜索结果或验证码。</p>
+   </div>
+  </section>
+  <div class="settingrow"><b>未匹配的网站</b><select id="fallback" aria-label="未匹配的网站"><option value="proxy">走代理</option><option value="direct">直连</option></select></div>
+  <p>仅在「规则分流」模式生效。每行一个域名或 IPv4 地址。域名包含子域名，IP 仅匹配该地址。</p>
+  <label class="rule"><span><i></i>走代理</span><textarea rows="2" spellcheck="false" id="proxy" placeholder="example.com"></textarea></label>
+  <label class="rule"><span><i></i>直连</span><textarea rows="2" spellcheck="false" id="direct" placeholder="example.cn"></textarea></label>
+  <label class="rule"><span><i></i>拦截</span><textarea rows="2" spellcheck="false" id="block" placeholder="ads.example.com"></textarea></label>
+  <label class="settingrow below"><b>收藏节点自动切换</b><input type="checkbox" id="auto" role="switch"></label>
+  <p>开启后每 3 分钟测当前节点与最多 5 个收藏备选。连续两次失败时，切换到响应最快的备选。</p>
+  <aside><b>本地配置</b><p>请在 Clash Verge 更新订阅，再点主页刷新。无需将订阅链接交给轻舟。延迟测试经节点访问 Google，下载测速经节点访问 Cloudflare。</p></aside>
+ </section>
+</main>
+<dialog id="speedDialog" aria-labelledby="speedTitle">
+ <div class="speedHead"><strong id="speedTitle">下载测速</strong><span class="space"></span><button class="iconbtn" id="closeSpeed" aria-label="关闭测速选项"><svg><use href="#i-cross"/></svg></button></div>
+ <p>经所选节点从 Cloudflare 下载测试数据，不切换当前线路。单线程结果仅供比较。</p>
+ <div class="sizeLine"><b>每个节点</b><div id="sizes"><button data-mb="1">1 MB</button><button data-mb="4">4 MB</button><button data-mb="10">10 MB</button></div></div>
+ <div id="batchLine"><b>已选 <span id="selectedCount"></span></b>
+  <div class="batchActions"><button id="selectFiltered" hidden>仅选筛选结果</button><button id="selectAll">全选</button><button id="clearSelection">清空</button></div>
+ </div>
+ <div id="speedList"></div>
+ <p id="budget" aria-live="polite"></p>
+ <button id="startSpeed" class="save">开始测速</button>
+</dialog>
+<div hidden id="toast" role="alert"><span></span><button aria-label="关闭"><svg><use href="#i-cross"/></svg></button></div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

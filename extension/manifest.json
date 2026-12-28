@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "name": "轻舟 · Lightboat",
+  "description": "为 Chrome 独立切换本地节点，支持下载测速、域名和 IP 分流、学术网站首选与备用节点。",
+  "version": "1.3.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtZWbDPk3FtPM696tB4SmhvW5VBsFaG4U9CGLa8HdRQfvM0gkUrhptZK3QDtNMq0C/cemrosVfEX2Zdokjgxu7IC6yQ06Yqe1aQcNAggeioWtSArlwytAaxGGVaMWXqdJoOEdqEGmiXpEFxegaj6p2Aj8E26CT913JG/YP3gTtGboIljxgmVJwnKYUVjDdrjnxXHg9Q9hQnyY6RvgqsE07+OpN8u30at6Avga+6urlWLvESsrwdyhNDe1w4EcRKRcmHCTP5Yg1GI7OhLasmhYOI8XYUkTJN+MulgiDh7P5PaA+nO+CykKM+MRQhcvSPa50oWeh453arKcjTjGE1lrGwIDAQAB",
+  "permissions": [
+    "proxy",
+    "nativeMessaging",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "轻舟 · 节点切换",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/boat16.png",
+    "32": "icons/boat32.png",
+    "48": "icons/boat48.png",
+    "128": "icons/boat128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'"
+  }
+}
